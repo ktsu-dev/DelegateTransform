@@ -1,7 +1,6 @@
-## v3.1.0 (minor)
+## v3.1.1-pre.1 (prerelease)
 
-Changes since v3.0.0:
+Changes since v3.1.0:
 
-- [minor] Let With and ActionRef take spans and other ref structs on .NET 9+ (Claude)
-- ci: call the shared Update SDKs workflow instead of the inline script (#98) (matt-edmondson)
+- Bump the ktsu group with 9 updates (dependabot[bot])
 
