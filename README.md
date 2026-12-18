@@ -21,7 +21,7 @@ DelegateTransform is a utility library that provides methods for transforming va
 - **ActionRef Transformations**: Modify copies of values by reference using action delegates
 - **Func Transformations**: Transform values using function delegates
 - **Copy-on-Transform**: Original values are never mutated
-- **Generic Implementation**: Works with any value or reference type
+- **Generic Implementation**: Works with any value or reference type, and on .NET 9 and later with ref structs such as `Span<T>`
 
 ## Supported Frameworks
 
@@ -113,6 +113,18 @@ string description = person.With(p => $"{p.Name} is {p.Age} years old");
 Console.WriteLine(description); // Outputs: JOHN is 31 years old
 ```
 
+### Spans and Other Ref Structs
+
+On .NET 9 and later both overloads accept ref struct types such as `Span<T>`, `ReadOnlySpan<T>` and
+`Utf8JsonReader`:
+
+```csharp
+using ktsu.DelegateTransform;
+
+int length = "hello".AsSpan().With(s => s.Length);                    // 5
+ReadOnlySpan<char> middle = "hello".AsSpan().With((ref s) => s = s[1..^1]); // "ell"
+```
+
 ## API Reference
 
 ### Delegate Types
@@ -136,6 +148,8 @@ namespaces, where `DelegateTransform` resolves to the namespace of the same name
 | `With<T, TResult>` | `this T input, Func<T, TResult> delegate` | `TResult` | Applies a function to the input and returns the result, which may be a different type |
 
 All methods throw `ArgumentNullException` if the delegate is null.
+
+On .NET 9 and later `ActionRef<T>` and both methods declare `allows ref struct` on their type parameters.
 
 ## Design Principles
 
