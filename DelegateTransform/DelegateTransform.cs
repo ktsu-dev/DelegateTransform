@@ -7,7 +7,12 @@ namespace ktsu.DelegateTransform;
 /// </summary>
 /// <typeparam name="T">The type of the item.</typeparam>
 /// <param name="item">The item to perform the action on.</param>
-public delegate void ActionRef<T>(ref T item);
+/// <remarks>On .NET 9 and later <typeparamref name="T"/> may be a ref struct, such as <see cref="Span{T}"/>.</remarks>
+public delegate void ActionRef<T>(ref T item)
+#if NET9_0_OR_GREATER
+	where T : allows ref struct
+#endif
+	;
 
 /// <summary>
 /// Provides extension methods for applying delegates to input items.
@@ -28,7 +33,11 @@ public static class DelegateTransform
 	/// <param name="delegate">The delegate to apply to the input item.</param>
 	/// <returns>The modified item.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when the delegate is null.</exception>
+	/// <remarks>On .NET 9 and later <typeparamref name="T"/> may be a ref struct, such as <see cref="Span{T}"/>.</remarks>
 	public static T With<T>(this T input, ActionRef<T> @delegate)
+#if NET9_0_OR_GREATER
+		where T : allows ref struct
+#endif
 	{
 		Ensure.NotNull(@delegate, nameof(@delegate));
 
@@ -46,7 +55,15 @@ public static class DelegateTransform
 	/// <param name="delegate">The delegate to apply to the input item.</param>
 	/// <returns>The result of the delegate, which may be of a different type from the input.</returns>
 	/// <exception cref="ArgumentNullException">Thrown when the delegate is null.</exception>
+	/// <remarks>
+	/// On .NET 9 and later <typeparamref name="T"/> and <typeparamref name="TResult"/> may be ref structs,
+	/// such as <see cref="ReadOnlySpan{T}"/>.
+	/// </remarks>
 	public static TResult With<T, TResult>(this T input, Func<T, TResult> @delegate)
+#if NET9_0_OR_GREATER
+		where T : allows ref struct
+		where TResult : allows ref struct
+#endif
 	{
 		Ensure.NotNull(@delegate, nameof(@delegate));
 
