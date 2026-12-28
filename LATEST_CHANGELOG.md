@@ -1,6 +1,7 @@
-## v3.1.1-pre.3 (prerelease)
+## v3.1.1-pre.4 (prerelease)
 
-Changes since v3.1.1-pre.2:
+Changes since v3.1.1-pre.3:
 
-- Bump the ktsu group with 9 updates (dependabot[bot])
+- Bump Polyfill from 12.1.0 to 12.2.0 (dependabot[bot])
+- Pin ktsu SDKs to one version (github-actions[bot])
 
